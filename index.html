@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PhoolSeva — Transforming Temple Flower Waste</title>
+  <meta name="description" content="PhoolSeva — turning temple flower waste into eco-products: incense, compost, soaps. Mission-driven, community-first." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#ff9966;
+      --glass: rgba(255,255,255,0.04);
+      --success: #16a34a;
+      --glass-2: rgba(255,255,255,0.03);
+      --text: #e6eef6;
+    }
+    [data-theme="light"]{
+      --bg: #f8fafc; --card:#ffffff; --muted:#486581; --accent:#ff6b35;
+      --glass: rgba(0,0,0,0.03);
+      --glass-2: rgba(0,0,0,0.02);
+      --text: #042029;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,var(--bg), #081020 60%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* top nav */
+    .nav{
+      position:fixed; left:0; right:0; top:12px; display:flex; align-items:center;
+      justify-content:space-between; padding:12px 18px; gap:12px; z-index:40;
+      backdrop-filter: blur(6px);
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:54px;height:54px;border-radius:12px;display:grid;place-items:center;
+      background: linear-gradient(135deg, rgba(255,153,102,0.14), rgba(255,107,53,0.06));
+      border:1px solid rgba(255,255,255,0.03);
+      font-weight:800;color:var(--accent);font-family:"Playfair Display",serif;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+    }
+    nav a{color:var(--text); text-decoration:none; margin-left:14px; font-weight:600; font-size:14px}
+    .controls{display:flex; gap:10px; align-items:center}
+
+    /* hero */
+    .hero{
+      min-height:70vh; padding:110px 6% 60px; display:grid; grid-template-columns: 1fr 420px; gap:28px; align-items:center;
+    }
+    .hero-left h1{
+      margin:0; font-size: clamp(28px, 4.2vw, 44px);
+      font-family:"Playfair Display",serif; letter-spacing:-0.6px;
+      background: linear-gradient(90deg,var(--text), var(--accent)); -webkit-background-clip:text; color:transparent;
+    }
+    .lead{color:var(--muted); margin-top:12px; max-width:58ch}
+    .cta-row{margin-top:22px; display:flex; gap:12px; align-items:center}
+    .btn{
+      padding:12px 18px; border-radius:12px; font-weight:700; cursor:pointer;
+      border:none; font-size:14px; background:linear-gradient(90deg,var(--accent), #ffc7a3);
+      color:#052126; box-shadow:0 8px 24px rgba(0,0,0,0.3);
+    }
+    .btn.ghost{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--text)}
+    .meta-cards{display:flex; gap:12px; margin-top:18px}
+    .meta{background:var(--card); border-radius:12px; padding:12px 14px; min-width:120px; box-shadow: var(--glass) 0 1px 0; text-align:center}
+    .meta b{display:block; font-size:18px; color:var(--accent)}
+    .petal-canvas{
+      width:100%; height:420px; border-radius:18px; overflow:hidden; position:relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.05));
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      border:1px solid var(--glass-2);
+    }
+
+    /* sections */
+    section{padding:60px 6%}
+    .container{max-width:1200px; margin:0 auto}
+    .cards-grid{display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:16px}
+    .card{background:var(--card); padding:18px; border-radius:12px; box-shadow: 0 8px 30px rgba(0,0,0,0.25); border:1px solid var(--glass)}
+    .card h3{margin:0 0 8px 0}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass); font-weight:600; color:var(--muted); font-size:13px}
+
+    /* team carousel */
+    .team-wrap{display:flex; gap:12px; align-items:center}
+    .team-card{min-width:220px; max-width:260px; padding:16px; text-align:center}
+    .avatar{width:96px; height:96px; border-radius:999px; margin:0 auto 12px; display:grid; place-items:center; font-weight:800; font-size:28px; background:linear-gradient(135deg,var(--accent), #ffd1a8); color:#042029}
+
+    /* counters */
+    .stats{display:flex; gap:12px; flex-wrap:wrap}
+    .stat{flex:1; min-width:160px; padding:14px; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); text-align:center}
+    .stat b{font-size:20px; display:block}
+
+    /* timeline */
+    .timeline{border-left:3px dashed var(--glass-2); padding-left:18px}
+    .timeline-item{margin-bottom:18px}
+
+    /* footer */
+    footer{padding:36px 6%; text-align:center; color:var(--muted); border-top:1px dashed var(--glass-2)}
+    .download{
+      display:inline-flex; align-items:center; gap:10px; background:var(--card); padding:10px 14px; border-radius:10px; color:var(--text); text-decoration:none;
+    }
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding-top:120px}
+      nav a{display:none}
+      .hero-right{order:-1}
+    }
+
+    /* small flourish */
+    .tagline{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); font-weight:700}
+    .progress{height:10px;background:var(--glass); border-radius:999px; overflow:hidden}
+    .progress > i{display:block;height:100%; width:0%; background:linear-gradient(90deg,var(--accent), #ffd1a8)}
+  </style>
+</head>
+<body data-theme="dark">
+  <!-- NAV -->
+  <div class="nav container">
+    <div class="brand">
+      <div class="logo">Ph</div>
+      <div>
+        <div style="font-weight:800">PhoolSeva</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Eco-rituals | Waste → Value</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="themeToggle" class="btn ghost" aria-pressed="false">Toggle Theme</button>
+      <a class="btn" href="#contact">Get Involved</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero container" role="banner">
+    <div class="hero-left">
+      <div class="tagline">Environment • Spirituality • Livelihood</div>
+      <h1>Turning Temple Flower Offerings into Eco-Products and Livelihoods</h1>
+      <p class="lead">
+        PhoolSeva collects temple flower waste and converts it into incense sticks, organic compost, soaps and more — preserving spiritual value while preventing river pollution and creating jobs. (Core content & team details taken from your Venture Journey document). :contentReference[oaicite:1]{index=1}
+      </p>
+
+      <div class="cta-row">
+        <a class="btn" id="learnBtn">Explore Mission</a>
+        <a class="btn ghost" href="#about">Read Summary</a>
+      </div>
+
+      <div class="meta-cards">
+        <div class="meta"><span class="pill">Impact</span><b>Reduce River Pollution</b><small style="display:block;color:var(--muted)">Temple partnerships</small></div>
+        <div class="meta"><span class="pill">Products</span><b>Incense • Compost • Soaps</b><small style="display:block;color:var(--muted)">Circular economy</small></div>
+        <div class="meta"><span class="pill">Viability</span><b>88.88%</b><small style="display:block;color:var(--muted)">Venture viability (document).</small></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="petal-canvas" id="petalArea" aria-hidden="true">
+        <!-- Canvas area: JS draws animated petals -->
+        <svg width="100%" height="100%" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#ff9966" stop-opacity="0.9"/>
+              <stop offset="1" stop-color="#ffd1a8" stop-opacity="0.6"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="100%" height="100%" fill="url(#g1)" opacity="0.03"></rect>
+        </svg>
+      </div>
+      <div style="margin-top:12px;display:flex;justify-content:space-between;gap:10px">
+        <a class="download" href="venture-journey.pdf" target="_blank" download>Download Venture PDF</a>
+        <a class="download" href="#prototype" style="opacity:0.95">🔬 View Prototype Summary</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT / PROBLEM / SOLUTION -->
+  <main>
+    <section id="about">
+      <div class="container">
+        <div style="display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap">
+          <div style="flex:1;min-width:320px" class="card">
+            <h3>Problem</h3>
+            <p>
+              Thousands of temples in India generate large volumes of flower waste daily. Much of it is discarded into rivers or landfills, polluting water bodies and causing health hazards for nearby communities. Existing alternatives are inconsistent and often labor-intensive. :contentReference[oaicite:2]{index=2}
+            </p>
+            <div style="margin-top:12px;">
+              <span class="pill">Stakeholders</span>
+              <div class="stats" style="margin-top:10px">
+                <div class="stat"><b>Temples</b><small style="display:block;color:var(--muted)">Manage offerings</small></div>
+                <div class="stat"><b>Local Communities</b><small style="display:block;color:var(--muted)">Health & water</small></div>
+                <div class="stat"><b>Women SHGs</b><small style="display:block;color:var(--muted)">Livelihoods</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="flex:1;min-width:320px" class="card">
+            <h3>Our Solution</h3>
+            <p>
+              PhoolSeva collects temple flower waste and transforms it into eco-incense sticks, organic compost, soaps, and other products using biodegradable processing, drying, essential oil extraction, and composting techniques. The model blends spirituality with sustainability and community empowerment. :contentReference[oaicite:3]{index=3}
+            </p>
+            <div style="margin-top:12px">
+              <span class="pill">Benefits</span>
+              <ul style="margin:10px 0 0 18px;color:var(--muted)">
+                <li>Reduces river pollution</li>
+                <li>Creates jobs for rural women & SHGs</li>
+                <li>Preserves sanctity of offerings</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" style="background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)">
+      <div class="container">
+        <h2>Products & Services</h2>
+        <div class="cards-grid" style="margin-top:16px">
+          <div class="card">
+            <h3>Eco-Incense Sticks</h3>
+            <p>Fragrant agarbatti made from dried temple petals and natural binders — ideal for rituals and home use.</p>
+            <div style="margin-top:10px" class="pill">₹50 / unit (example price)</div>
+          </div>
+          <div class="card">
+            <h3>Organic Compost</h3>
+            <p>High-quality compost for urban gardens, parks and farms — closing the loop on organic waste.</p>
+            <div style="margin-top:10px" class="pill">B2B & B2C packs</div>
+          </div>
+          <div class="card">
+            <h3>Floral Soaps & Dyes</h3>
+            <p>Artisanal soaps and natural dyes sourced from flowers — gentle and eco-friendly.</p>
+            <div style="margin-top:10px" class="pill">Handmade batches</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARKET & FINANCIAL SNAPSHOT -->
+    <section id="market">
+      <div class="container">
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <div style="flex:1;min-width:300px" class="card">
+            <h3>Market Size & GTM</h3>
+            <p>
+              The venture targets urban & semi-urban temples and eco-conscious consumers. Suggested GTM: start from Nashik & Pune, expand to pilgrimage hubs and online marketplaces. (Market & GTM details from the document). :contentReference[oaicite:4]{index=4}
+            </p>
+            <div style="margin-top:12px">
+              <div class="progress" aria-hidden="true"><i id="progMarket" style="width:60%"></i></div>
+              <small style="color:var(--muted)">Pilot market readiness: 60%</small>
+            </div>
+          </div>
+
+          <div style="flex:1;min-width:300px" class="card">
+            <h3>Financial snapshot</h3>
+            <p>High-level back-of-envelope projections and revenue models are included in the PDF. Key items: e-commerce + subscription revenue models and year-by-year projections (document contains multiple scenarios). :contentReference[oaicite:5]{index=5}</p>
+            <div style="margin-top:12px" class="stats">
+              <div class="stat"><b>Viability</b><small style="display:block;color:var(--muted)">88.88%</small></div>
+              <div class="stat"><b>Year 1</b><small style="display:block;color:var(--muted)">Revenue examples in doc</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team">
+      <div class="container">
+        <h2>Team</h2>
+        <p style="color:var(--muted);margin-top:6px">Core team & roles from the uploaded venture document. :contentReference[oaicite:6]{index=6}</p>
+        <div style="margin-top:14px" class="team-wrap" id="teamWrap">
+          <div class="card team-card">
+            <div class="avatar">RB</div>
+            <h3>Rohan Burande</h3>
+            <p style="color:var(--muted)">Team Leader — Project Management (Computer Engineering)</p>
+          </div>
+          <div class="card team-card">
+            <div class="avatar">SL</div>
+            <h3>Shivam Lonkar</h3>
+            <p style="color:var(--muted)">Marketing Lead — Product Development</p>
+          </div>
+          <div class="card team-card">
+            <div class="avatar">SM</div>
+            <h3>Siddhesh Mane</h3>
+            <p style="color:var(--muted)">Technical Lead — Programming & Prototype</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROTOTYPE / FEEDBACK -->
+    <section id="prototype">
+      <div class="container">
+        <h2>Prototype & Validation</h2>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <div class="card" style="flex:1;min-width:320px">
+            <h3>Prototype Summary</h3>
+            <p>The prototype is a desktop web prototype with registration/login, demo features and flows to show collection, processing and product pages. Validation engaged ~10 users; feedback highlights and improvements are in the PDF. :contentReference[oaicite:7]{index=7}</p>
+          </div>
+          <div class="card" style="flex:1;min-width:240px">
+            <h3>User Feedback</h3>
+            <ul style="color:var(--muted)">
+              <li>Positive: Clean UI, intuitive flow</li>
+              <li>Improvements: Pricing clarity & payment flow</li>
+            </ul>
+            <div style="margin-top:12px"><small style="color:var(--muted)">Prototype likes/dislikes and counts available in the PDF.</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETITION -->
+    <section id="competition" style="background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent)">
+      <div class="container">
+        <h2>Competitors & Positioning</h2>
+        <div class="cards-grid" style="margin-top:12px">
+          <div class="card">
+            <h3>Direct</h3>
+            <p>Phool.co, HolyWaste — similar models converting flower waste into products. Differentiation: PhoolSeva emphasizes temple partnerships and women empowerment networks. :contentReference[oaicite:8]{index=8}</p>
+          </div>
+          <div class="card">
+            <h3>Indirect</h3>
+            <p>Municipal composting initiatives and local vendors. Our UVP: spiritual-preserving eco-products + community livelihood.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline">
+      <div class="container">
+        <h2>Roadmap (Next 12 months)</h2>
+        <div class="card timeline" style="padding:20px">
+          <div class="timeline-item"><strong>Months 1–3</strong> — Build prototype, pilot with 2–3 temples. (document milestone)</div>
+          <div class="timeline-item"><strong>Months 4–6</strong> — Launch website, initial GTM in Pune & Nashik.</div>
+          <div class="timeline-item"><strong>Months 7–9</strong> — Scale partnerships, onboard SHGs.</div>
+          <div class="timeline-item"><strong>Months 10–12</strong> — Register company, expand to pilgrimage hubs.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <h2 id="contactHeading">Get Involved</h2>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <div class="card" style="flex:1;min-width:320px">
+            <h3>Partner With Us</h3>
+            <p style="color:var(--muted)">Temples, NGOs, investors and volunteers — reach out to pilot a collection program or discuss distribution.</p>
+            <p style="margin-top:10px"><strong>Email:</strong> <a href="mailto:hello@phoolseva.example" style="color:var(--accent)">hello@phoolseva.example</a></p>
+            <p><strong>Phone/WhatsApp:</strong> +91 98765 43210</p>
+          </div>
+
+          <form class="card" style="flex:1;min-width:280px" id="contactForm" onsubmit="return false">
+            <h3>Quick Message</h3>
+            <label style="display:block;margin-top:8px;color:var(--muted)">Your name<input id="nm" required style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--glass);margin-top:6px;background:transparent;color:var(--text)"></label>
+            <label style="display:block;margin-top:8px;color:var(--muted)">Email<input id="em" type="email" required style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--glass);margin-top:6px;background:transparent;color:var(--text)"></label>
+            <label style="display:block;margin-top:8px;color:var(--muted)">Message<textarea id="msg" rows="4" required style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--glass);margin-top:6px;background:transparent;color:var(--text)"></textarea></label>
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <button class="btn" onclick="submitForm()">Send</button>
+              <a class="btn ghost" href="/mnt/data/venture-journey.pdf" target="_blank">Download Deck</a>
+            </div>
+            <small id="formNote" style="display:block;margin-top:8px;color:var(--muted)"></small>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div style="display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap">
+        <div>© <strong>PhoolSeva</strong> • Mission: Transform temple waste into eco-products.</div>
+        <a class="download" href="/mnt/data/venture-journey.pdf" target="_blank" download>Download Venture Journey PDF</a>
+      </div>
+      <div style="margin-top:10px;color:var(--muted)">Created from the uploaded Venture Journey document. :contentReference[oaicite:9]{index=9}</div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const root = document.body;
+    const btn = document.getElementById('themeToggle');
+    btn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      btn.setAttribute('aria-pressed', String(next === 'light'));
+    });
+
+    // Simple animated petals - canvas-like with DOM
+    (function animatePetals(){
+      const area = document.getElementById('petalArea');
+      const W = area.clientWidth, H = area.clientHeight;
+      const ns = 18;
+      for(let i=0;i<ns;i++){
+        const p = document.createElement('div');
+        p.style.position='absolute';
+        p.style.left = Math.random()*100+'%';
+        p.style.top = Math.random()*100+'%';
+        p.style.width = (18 + Math.random()*28)+'px';
+        p.style.height = (10 + Math.random()*20)+'px';
+        p.style.borderRadius = '40% 60% 60% 40% / 50%';
+        p.style.opacity = 0.85 - Math.random()*0.6;
+        p.style.transform = 'rotate('+ (Math.random()*360) +'deg)';
+        p.style.background = 'linear-gradient(135deg, rgba(255,153,102,0.95), rgba(255,210,170,0.8))';
+        p.style.boxShadow = '0 6px 18px rgba(0,0,0,0.18)';
+        p.style.transition = 'transform 8s linear, top 8s linear, left 8s linear, opacity 5s ease-in-out';
+        area.appendChild(p);
+        // animate position
+        setInterval(()=> {
+          p.style.left = Math.random()*100+'%';
+          p.style.top = Math.random()*100+'%';
+          p.style.transform = 'rotate('+ (Math.random()*360) +'deg) scale(' + (0.8 + Math.random()*0.6) +')';
+          p.style.opacity = 0.6 + Math.random()*0.4;
+        }, 3000 + Math.random()*6000);
+      }
+    })();
+
+    // simple team carousel auto-scroll on small screens
+    (function teamCarousel(){
+      const wrap = document.getElementById('teamWrap');
+      let dir = 1;
+      setInterval(()=> {
+        if(wrap.scrollWidth <= wrap.clientWidth) return;
+        wrap.scrollBy({ left: 260 * dir, behavior: 'smooth' });
+        if(wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 10) dir = -1;
+        if(wrap.scrollLeft <= 0) dir = 1;
+      }, 3500);
+    })();
+
+    // counters demo (no backend)
+    let shown = false;
+    window.addEventListener('scroll', ()=>{
+      const el = document.getElementById('progMarket');
+      if(!el) return;
+      const rect = el.getBoundingClientRect();
+      if(rect.top < window.innerHeight && rect.bottom >= 0 && !shown){
+        el.style.width = '72%';
+        shown = true;
+      }
+    });
+
+    // form submit demo
+    function submitForm(){
+      const nm = document.getElementById('nm').value.trim();
+      const em = document.getElementById('em').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+      const note = document.getElementById('formNote');
+      if(!nm || !em || !msg){ note.textContent = 'Please fill all fields.'; return; }
+      note.textContent = 'Thanks ' + nm + '! Message saved locally (demo).';
+      // Demo: store in localStorage
+      const thread = JSON.parse(localStorage.getItem('ph_contact')||'[]');
+      thread.push({name:nm,email:em,msg:msg,ts:new Date().toISOString()});
+      localStorage.setItem('ph_contact', JSON.stringify(thread));
+      // reset
+      document.getElementById('contactForm').reset();
+      setTimeout(()=> note.textContent = 'We will reach out soon (demo).', 1400);
+    }
+
+    // smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){
+          e.preventDefault();
+          document.querySelector(id).scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // "Learn" button animate down
+    document.getElementById('learnBtn').addEventListener('click', ()=>{
+      document.getElementById('about').scrollIntoView({behavior:'smooth'});
+    });
+
+    // accessibility small fix: respect prefers-color-scheme
+    (function initThemeFromPref(){
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      if(prefersLight) document.body.setAttribute('data-theme','light');
+    })();
+  </script>
+</body>
+</html>
